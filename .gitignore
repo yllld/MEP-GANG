@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Logs and local runtime data
+*.log
+logs/
+
+# Local/secrets
+config.local.json
+*.local.json
+.env
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Export archives
+*.zip
+*.7z
