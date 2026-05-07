@@ -3,6 +3,7 @@
 MEP-GANG is a pyRevit/Revit automation sandbox for the MEP team. The current focus is ENECA MEP Assistant: a WPF-based assistant for searching ENECA documentation and inspecting the current Revit model context without modifying the model.
 
 Russian documentation is available in [README_RU.md](README_RU.md).
+User installation guide for pyRevit is available in [PYREVIT_INSTALL_RU.md](PYREVIT_INSTALL_RU.md).
 
 ## Variants
 
