@@ -14,9 +14,9 @@ def _safe_print(message):
 def _find_assistant_folder(extension_root):
     known_folder = os.path.join(
         extension_root,
-        "Eneca MEP R25.tab",
+        "AI_MEP.tab",
         "AI.Panel",
-        "ENECA_BIM_Chat_COPY2.pushbutton"
+        "ENECA_BIM_Chat_v2.pushbutton"
     )
     if os.path.exists(os.path.join(known_folder, "ui", "dockable_pane.py")):
         return known_folder

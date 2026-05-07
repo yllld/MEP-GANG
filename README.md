@@ -2,27 +2,28 @@
 
 MEP-GANG is a pyRevit/Revit automation sandbox for the MEP team. The current focus is ENECA MEP Assistant: a WPF-based assistant for searching ENECA documentation and inspecting the current Revit model context without modifying the model.
 
+Russian documentation is available in [README_RU.md](README_RU.md).
+
 ## Variants
 
 | Variant | Purpose | Notes |
 | --- | --- | --- |
-| `Eneca MEP R25.tab/AI.Panel/ENECA_BIM_Chat.pushbutton` | Early/simple prototype | Basic pyRevit button and documentation assets. |
-| `Eneca MEP R25.tab/AI.Panel/ENECA_BIM_Chat_COPY.pushbutton` | Window assistant | WPF `ChatWindow`, documentation search, model context, API client, tests. |
-| `Eneca MEP R25.tab/AI.Panel/ENECA_BIM_Chat_COPY2.pushbutton` | Dockable assistant | `ChatPanel`, classic `ChatWindow` wrapper, Revit `DockablePane` provider, compact dockable UI. |
+| `AI_MEP.tab/AI.Panel/ENECA_BIM_Chat_v1.pushbutton` | Window assistant | WPF `ChatWindow`, documentation search, model context, API client, tests. |
+| `AI_MEP.tab/AI.Panel/ENECA_BIM_Chat_v2.pushbutton` | Dockable assistant | `ChatPanel`, classic `ChatWindow` wrapper, Revit `DockablePane` provider, compact dockable UI. |
 
 ## Features
 
-- pyRevit button for launching MEP Assistant.
+- pyRevit buttons for launching MEP Assistant v1 or v2.
 - WPF UI with Documentation and Model modes.
 - Search through local ENECA documentation in `docs/`.
 - Revit model context reader for selected elements and active view analysis.
 - API client compatible with OpenAI-style chat endpoints.
 - Safe assistant rules: no Revit model edits and no transactions.
-- Optional DockablePane mode for docking the assistant inside Revit near Properties/Project Browser.
+- DockablePane mode in `ENECA_BIM_Chat_v2.pushbutton` for docking the assistant inside Revit near Properties/Project Browser.
 
 ## Dockable Mode
 
-The dockable variant uses:
+The dockable v2 variant uses:
 
 - `ui/chat_panel.py` as reusable WPF `UserControl` content.
 - `ui/chat_window.py` as the old modal window wrapper, so `ChatWindow().ShowDialog()` still works.
@@ -38,16 +39,17 @@ Use `"ui_mode": "window"` for the classic modal window.
 
 ## Installation
 
-1. Copy the required `.pushbutton` folder into a pyRevit extension panel, for example:
+1. Copy or clone the extension folder so pyRevit can load this structure:
 
 ```text
 Eneca MEP R25 public.extension/
-  Eneca MEP R25.tab/
+  AI_MEP.tab/
     AI.Panel/
-      ENECA_BIM_Chat_COPY2.pushbutton/
+      ENECA_BIM_Chat_v1.pushbutton/
+      ENECA_BIM_Chat_v2.pushbutton/
 ```
 
-2. For dockable mode, keep `startup.py` in the extension root:
+2. For dockable v2 mode, keep `startup.py` in the extension root:
 
 ```text
 Eneca MEP R25 public.extension/startup.py
